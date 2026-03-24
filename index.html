@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIS Chapter 10 Study Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0B0E14;
+            --surface: #161B22;
+            --accent: #58A6FF;
+            --text-main: #E6EDF3;
+            --text-dim: #8B949E;
+            --correct: #238636;
+            --wrong: #DA3633;
+            --border: #30363D;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        nav {
+            width: 260px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        main {
+            margin-left: 260px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .vocab-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .vocab-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        .example-box {
+            background: rgba(88, 166, 255, 0.05);
+            border-left: 3px solid var(--accent);
+            padding: 1rem;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .q-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .q-number {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .scenario {
+            line-height: 1.65;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .question-line {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-top: 0.6rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--accent);
+        }
+
+        .option.correct {
+            background: var(--correct);
+            border-color: var(--correct);
+        }
+
+        .option.wrong {
+            background: var(--wrong);
+            border-color: var(--wrong);
+        }
+
+        .answer-block {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            border: 1px solid var(--border);
+        }
+
+        .answer-block strong {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+
+            body {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h1>MIS Chapter 10</h1>
+    <button class="nav-btn active" onclick="showTab('vocab', this)">Terms</button>
+    <button class="nav-btn" onclick="showTab('quiz', this)">Practice Quiz</button>
+    <div style="margin-top: 2rem; font-size: 0.8rem; color: var(--text-dim); line-height: 1.5;">
+        Focus: software development, project constraints, LCNC tools, compliance, and software roles.
+    </div>
+</nav>
+
+<main>
+    <section id="vocab" class="section active">
+        <input type="text" class="search-bar" id="search" placeholder="Search Chapter 10 terms..." onkeyup="filterVocab()">
+        <div id="vocab-container"></div>
+    </section>
+
+    <section id="quiz" class="section">
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<script>
+const vocabData = [
+    {
+        term: "Citizen developer",
+        exact: "A nonprofessional software creator who builds applications or automations for business use, often with low code or no code tools.",
+        simple: "A regular employee who creates apps or workflows without being a full-time programmer.",
+        example: "A marketing employee builds an internal request-tracking app using a drag-and-drop tool."
+    },
+    {
+        term: "Compliance",
+        exact: "Following required laws, regulations, standards, and internal policies when developing or using information systems.",
+        simple: "Making sure a system follows rules and legal requirements.",
+        example: "A company adds privacy controls to its app so it stays in compliance with data rules."
+    },
+    {
+        term: "Feature creep (more commonly known as \"scope creep\")",
+        exact: "The uncontrolled expansion of project requirements as new features or changes are added after a project has started.",
+        simple: "When a project keeps getting extra features and grows beyond the original plan.",
+        example: "A basic scheduling app turns into a full messaging, payments, and analytics platform because new requests keep getting added."
+    },
+    {
+        term: "Product owner",
+        exact: "The person responsible for defining product priorities, representing user needs, and deciding what work should be completed first.",
+        simple: "The person who decides what the product should do and what the team should build next.",
+        example: "The product owner chooses which app features go into the next release based on user needs."
+    },
+    {
+        term: "Programming language",
+        exact: "A formal language used by developers to write instructions that computers can execute.",
+        simple: "A language used to write code for software.",
+        example: "Python and Java are programming languages used to build applications."
+    },
+    {
+        term: "Low code/no code (LCNC) environment",
+        exact: "A development platform that lets users build applications with little or no traditional coding, often through visual tools and templates.",
+        simple: "A tool that lets people build software with very little coding.",
+        example: "A business team creates a workflow app in an LCNC platform by dragging components onto a screen."
+    },
+    {
+        term: "Total cost of ownership (TCO)",
+        exact: "The full cost of acquiring, operating, supporting, maintaining, and eventually replacing a system over its life.",
+        simple: "The real long-term cost of a system, not just the purchase price.",
+        example: "A company compares software price, training, support, upgrades, and maintenance when judging TCO."
+    },
+    {
+        term: "Triple constraint",
+        exact: "The idea that project scope, time, and cost are closely linked, so changing one often affects the others.",
+        simple: "A project balance between features, schedule, and budget.",
+        example: "If a manager adds features but does not extend the deadline or budget, the project becomes harder to finish well."
+    },
+    {
+        term: "Software development lifecycle",
+        exact: "The full process of planning, building, testing, deploying, and maintaining software.",
+        simple: "The step-by-step process used to create and support software.",
+        example: "A team moves from planning to coding to testing and then launches the app as part of the software development lifecycle."
+    },
+    {
+        term: "Software development methodologies",
+        exact: "Structured approaches or frameworks used to organize and manage software development work.",
+        simple: "Different ways teams organize how they build software.",
+        example: "A team may use Agile or Waterfall as its software development methodology."
+    }
+];
+
+const quizData = [
+    {
+        scenario: "A student club asks its treasurer to build a simple event check-in app. The treasurer is not a trained programmer, but she uses a drag-and-drop platform to create forms, approval steps, and a dashboard without writing much code. The club is excited because the app solves a real problem quickly.",
+        question: "Which concept BEST describes the treasurer in this scenario?",
+        options: [
+            "A. Product owner because she decides which features matter most",
+            "B. Citizen developer because she is a nonprofessional creating an app with business tools",
+            "C. Programming language because the platform uses visual logic",
+            "D. Compliance because the app follows club rules"
+        ],
+        correct: 1,
+        explanation: "B is correct because a citizen developer is a nonprofessional who builds apps or automations, often using low code or no code tools. A is wrong because a product owner sets priorities, but the key fact here is that she is not a trained programmer and is building the tool herself. C is wrong because a programming language is a coding language, not a person. D is wrong because compliance is about following rules, not the role of the builder."
+    },
+    {
+        scenario: "A startup begins with a simple goal: create a basic food-ordering app for one campus. Two months later, the founders keep adding loyalty points, social sharing, chat support, delivery tracking, and AI recommendations. The deadline slips, costs rise, and developers say the project is becoming much harder to manage.",
+        question: "Which concept BEST explains the main problem in this scenario?",
+        options: [
+            "A. Triple constraint because any project always has a deadline",
+            "B. Scope creep because new features keep expanding the original plan",
+            "C. TCO because support costs rise over the product's lifetime",
+            "D. Compliance because developers must follow internal policies"
+        ],
+        correct: 1,
+        explanation: "B is correct because scope creep, also called feature creep, happens when a project keeps expanding beyond its original plan. A is related, but the main issue described is the continuous addition of features, which is scope creep. C is wrong because TCO concerns long-term ownership cost, not uncontrolled project expansion during development. D is wrong because compliance is not the central issue in the story."
+    },
+    {
+        scenario: "A professor tells a class that if a team wants to add several new features to an app, it may need either more time, more money, or both. She explains that managers cannot freely increase project scope while pretending the schedule and budget will stay unchanged. The class is asked to name the project management idea behind this trade-off.",
+        question: "Which concept BEST fits the professor's explanation?",
+        options: [
+            "A. Triple constraint because scope, time, and cost affect one another",
+            "B. Software development lifecycle because projects move through stages",
+            "C. Product owner because one person chooses product priorities",
+            "D. LCNC environment because tools make software faster to build"
+        ],
+        correct: 0,
+        explanation: "A is correct because the triple constraint describes the linked relationship among scope, time, and cost. B is wrong because the software development lifecycle is about the stages of creating software, not the trade-off among project constraints. C is wrong because a product owner may help set priorities, but that is not the core concept being explained. D is wrong because low code/no code tools may help speed work, but they do not eliminate project trade-offs."
+    },
+    {
+        scenario: "A company is choosing between two software tools. One is cheaper to buy today, but it will require more training, more outside support, and more maintenance over the next five years. The other has a higher purchase price but is easier to support and update over time.",
+        question: "Which concept would MOST help the company compare these options correctly?",
+        options: [
+            "A. Programming language because some tools use easier syntax than others",
+            "B. Compliance because software must follow legal standards",
+            "C. TCO because the firm should compare the full lifetime cost, not just the sticker price",
+            "D. Software development methodology because teams build products in different ways"
+        ],
+        correct: 2,
+        explanation: "C is correct because total cost of ownership includes purchase price plus training, support, maintenance, updates, and other long-term costs. A is wrong because the programming language used is not the main decision factor described. B is wrong because compliance may matter, but the scenario is focused on long-run cost comparison. D is wrong because methodology concerns how software is built, not how ownership cost is evaluated."
+    },
+    {
+        scenario: "A software team is building a campus parking app. One person meets with users, gathers feedback, and decides which requested features should be included in the next release. The developers rely on this person to rank priorities so they know what to build first.",
+        question: "Which role is MOST clearly being described?",
+        options: [
+            "A. Product owner because this person prioritizes features based on user needs",
+            "B. Citizen developer because this person builds the app without training",
+            "C. Compliance officer because this person enforces regulations",
+            "D. Programming language because this person gives instructions to developers"
+        ],
+        correct: 0,
+        explanation: "A is correct because the product owner is responsible for representing user needs and setting priorities for what the team builds next. B is wrong because the scenario focuses on prioritizing and guiding work, not on a nonprofessional building the software directly. C is wrong because there is no sign that the role is mainly about regulations or legal standards. D is wrong because a programming language is a tool for writing code, not a project role."
+    }
+];
+
+function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+}
+
+function renderVocab() {
+    const container = document.getElementById('vocab-container');
+    container.innerHTML = vocabData.map(item => `
+        <div class="vocab-card">
+            <h3>${item.term}</h3>
+            <span class="label">Exact Definition</span>
+            <p>${item.exact}</p>
+            <span class="label">Simple Definition</span>
+            <p>${item.simple}</p>
+            <div class="example-box">
+                <span class="label" style="margin-top:0">Example</span>
+                ${item.example}
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterVocab() {
+    const query = document.getElementById('search').value.toLowerCase();
+    const cards = document.querySelectorAll('.vocab-card');
+    cards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(query) ? 'block' : 'none';
+    });
+}
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = quizData.map((item, i) => `
+        <div class="q-card" id="q${i}">
+            <div class="q-number">${i + 1}.</div>
+            <p class="scenario">${item.scenario}</p>
+            <p class="question-line">${item.question}</p>
+            ${item.options.map((opt, oi) => `
+                <button class="option" onclick="checkAnswer(${i}, ${oi})">${opt}</button>
+            `).join('')}
+            <div class="answer-block" id="exp${i}">
+                <p><strong>Correct answer:</strong> ${String.fromCharCode(65 + item.correct)}</p>
+                <p><strong>Explanation:</strong> ${item.explanation}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+function checkAnswer(qIdx, oIdx) {
+    const q = quizData[qIdx];
+    const card = document.getElementById(`q${qIdx}`);
+    const options = card.querySelectorAll('.option');
+    const exp = document.getElementById(`exp${qIdx}`);
+
+    options.forEach(btn => btn.disabled = true);
+
+    if (oIdx === q.correct) {
+        options[oIdx].classList.add('correct');
+        exp.style.background = "rgba(35, 134, 54, 0.12)";
+    } else {
+        options[oIdx].classList.add('wrong');
+        options[q.correct].classList.add('correct');
+        exp.style.background = "rgba(218, 54, 51, 0.12)";
+    }
+
+    exp.style.display = "block";
+}
+
+renderVocab();
+renderQuiz();
+</script>
+
+</body>
+</html>
